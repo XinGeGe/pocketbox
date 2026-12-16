@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>门里门外 CozyDoor — 3D 冰箱门锁屏与主屏配套壁纸</title>
+  <meta name="description" content="门里门外（CozyDoor）是一款纯本地离线运行的 3D 冰箱门锁屏与主屏幕配套壁纸创作工具，支持 Live Photo 实况动态壁纸与个性化 3D 摆件。">
+  <style>
+    :root {
+      --bg: #FFF9F3;
+      --card: #FFFFFF;
+      --text: #3F312A;
+      --muted: #7A685E;
+      --accent: #6E5035;
+      --accent-soft: #F6E9DC;
+      --coral: #F08A6C;
+      --border: #EFE3D7;
+      --shadow: 0 10px 30px rgba(110, 80, 53, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 249, 243, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #FFFDFB 0%, #FCEEE1 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .subtitle {
+      margin: 0 auto 24px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .privacy-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .lang-en { display: none; }
+    body.en .lang-zh { display: none; }
+    body.en .lang-en { display: block; }
+    body.en span.lang-en, body.en a.lang-en { display: inline; }
+    span.lang-zh, a.lang-zh { display: inline; }
+    body.en span.lang-zh, body.en a.lang-zh { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="./index.html">
+        <span class="lang-zh">门里门外 · CozyDoor</span>
+        <span class="lang-en">CozyDoor · 门里门外</span>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="./index.html">
+          <span class="lang-zh">首页</span>
+          <span class="lang-en">Home</span>
+        </a>
+        <a href="./support.html">
+          <span class="lang-zh">技术支持</span>
+          <span class="lang-en">Support</span>
+        </a>
+        <a href="./privacy.html">
+          <span class="lang-zh">隐私政策</span>
+          <span class="lang-en">Privacy</span>
+        </a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">
+        <span class="lang-zh">iOS 3D 配套壁纸 &amp; Live Photo</span>
+        <span class="lang-en">iOS 3D Paired Wallpapers &amp; Live Photos</span>
+      </div>
+
+      <h1 class="lang-zh">锁屏关上门，解锁推开你的 3D 治愈小冰箱</h1>
+      <h1 class="lang-en">Closed on Lock Screen, Open Your 3D Cozy Fridge Inside</h1>
+
+      <p class="subtitle lang-zh">
+        门里门外（CozyDoor）将锁屏与主屏幕精准对齐：锁屏是贴满拍立得与便利贴的复古冰箱门，解锁瞬间推门而入，看见摆满 3D 饮料、甜点与收藏摆件的专属空间。
+      </p>
+      <p class="subtitle lang-en">
+        CozyDoor pairs your Lock Screen and Home Screen with pixel-accurate alignment. Decorate the fridge door with Polaroids and magnets on the outside, then unlock to reveal your custom 3D shelves inside.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./support.html">
+          <span class="lang-zh">使用帮助与技术支持</span>
+          <span class="lang-en">Help &amp; Support</span>
+        </a>
+        <a class="btn btn-secondary" href="./privacy.html">
+          <span class="lang-zh">查看隐私政策</span>
+          <span class="lang-en">Privacy Policy</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 class="lang-zh">像素级对齐双屏壁纸</h3>
+        <h3 class="lang-en">Pixel-Aligned Paired Wallpapers</h3>
+        <p class="lang-zh">一键导出「门外锁屏」与「门内主屏」成套高清壁纸，自由定制多层隔板，贴合桌面图标与小组件布局。</p>
+        <p class="lang-en">Export matching Lock Screen and Home Screen wallpapers with customizable shelf layouts tailored for iOS icons and widgets.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="lang-zh">3D Live Photo 锁屏动效</h3>
+        <h3 class="lang-en">3D Live Photo Motion Effects</h3>
+        <p class="lang-zh">支持微开门、飘雪、樱花、星光等 3D 实况动态特效，以及相册照片/实况照片拍立得贴纸与端侧智能抠图。</p>
+        <p class="lang-en">Bring your Lock Screen to life with subtle door-peek, snow, sakura, and starlight 3D animations, plus on-device photo cutout stickers.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="lang-zh">纯本机离线 · 零数据收集</h3>
+        <h3 class="lang-en">100% Offline &amp; Zero Data Collection</h3>
+        <p class="lang-zh">无需注册登录，无第三方广告与统计 SDK，所有 3D 渲染、图片抠图与壁纸导出均在你的 iPhone 本地完成。</p>
+        <p class="lang-en">No account required, no ads, and no third-party tracking. All 3D rendering, cutouts, and exports happen strictly on your device.</p>
+      </div>
+    </section>
+
+    <section class="privacy-strip">
+      <div>
+        <strong class="lang-zh">需要帮助或有功能建议？</strong>
+        <strong class="lang-en">Need help or have a feature suggestion?</strong>
+        <div class="lang-zh" style="color: var(--muted); font-size: 14px;">欢迎随时邮件联系开发者：<a href="mailto:xin3478338@163.com" style="color: var(--accent);">xin3478338@163.com</a></div>
+        <div class="lang-en" style="color: var(--muted); font-size: 14px;">Email the developer anytime at <a href="mailto:xin3478338@163.com" style="color: var(--accent);">xin3478338@163.com</a></div>
+      </div>
+      <a class="btn btn-secondary" href="mailto:xin3478338@163.com">
+        <span class="lang-zh">发送邮件</span>
+        <span class="lang-en">Contact Us</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 CozyDoor (门里门外). All rights reserved.</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./support.html">Support</a> ·
+      <a href="mailto:xin3478338@163.com">xin3478338@163.com</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('langToggle');
+      const saved = localStorage.getItem('cozydoor_lang');
+      if (saved === 'en' || (!saved && navigator.language && !navigator.language.toLowerCase().startsWith('zh'))) {
+        document.body.classList.add('en');
+      }
+      btn.addEventListener('click', function () {
+        document.body.classList.toggle('en');
+        localStorage.setItem('cozydoor_lang', document.body.classList.contains('en') ? 'en' : 'zh');
+      });
+    })();
+  </script>
+</body>
+</html>
